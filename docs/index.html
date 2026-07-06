@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppLocker - PC Presence Guard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f13;
+      color: #e0e0e0;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+    header {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+    header h1 {
+      font-size: 3em;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p {
+      color: #888;
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+    .card {
+      background: #1a1a24;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 24px;
+      border: 1px solid #2a2a35;
+    }
+    .card h2 {
+      color: #00e676;
+      margin-bottom: 16px;
+      font-size: 1.4em;
+    }
+    .card ul { padding-left: 20px; }
+    .card ul li { margin-bottom: 8px; color: #bbb; }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      color: #000;
+      padding: 18px 36px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.3em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin: 10px 0;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 200, 83, 0.3);
+    }
+    .download-btn svg { width: 24px; height: 24px; fill: #000; }
+    .badge {
+      display: inline-block;
+      background: #2a2a35;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      color: #aaa;
+      margin-right: 6px;
+    }
+    .requirements {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #555;
+      font-size: 0.9em;
+    }
+    .screenshot {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #2a2a35;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 AppLocker</h1>
+      <p>PC Presence Guard — Stay secure, stay productive</p>
+    </header>
+
+    <div class="card" style="text-align:center;">
+      <h2>📥 Download AppLocker</h2>
+      <p style="color:#aaa; margin-bottom:16px;">Latest version — requires .NET 8 Runtime</p>
+      <p style="margin:20px 0;">
+        <a href="https://github.com/sadilmamkalo-sudo/AppLocker/releases/latest/download/AppLocker.zip" class="download-btn">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.17v4h5V9h3.17L12 2z"/></svg>
+          Download AppLocker.zip
+        </a>
+      </p>
+      <div class="requirements">
+        <span class="badge">Windows 10/11</span>
+        <span class="badge">x64</span>
+        <span class="badge">.NET 8 Runtime</span>
+        <span class="badge">Webcam</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✨ Features</h2>
+      <ul>
+        <li><strong>Face Recognition</strong> — Detects your face via webcam using AI (YuNet + SFace ONNX)</li>
+        <li><strong>Auto Lock / Shutdown</strong> — 30-second countdown when you walk away</li>
+        <li><strong>Cancel on Return</strong> — Come back within the countdown and it cancels</li>
+        <li><strong>Intruder Detection</strong> — Saves photos of strangers to <code>%APPDATA%\AppLocker\Attempts\</code></li>
+        <li><strong>Bluetooth Proximity</strong> — Optional phone presence detection</li>
+        <li><strong>Dark & Light Theme</strong> — Toggle in settings</li>
+        <li><strong>System Tray</strong> — Runs quietly in the background</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ How It Works</h2>
+      <ol style="padding-left:20px; color:#bbb;">
+        <li style="margin-bottom:10px;">Launch the app — it appears in your system tray (green icon)</li>
+        <li style="margin-bottom:10px;">Open Settings → <strong>Enroll Your Face</strong> → look at the camera → Save</li>
+        <li style="margin-bottom:10px;">(Optional) Choose a countdown background image</li>
+        <li style="margin-bottom:10px;">Enable <strong>Camera</strong> — monitoring starts immediately</li>
+        <li style="margin-bottom:10px;">Walk away → 30s countdown → PC shuts down automatically</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>📋 Requirements</h2>
+      <ul>
+        <li>Windows 10 or Windows 11 (x64)</li>
+        <li><a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" style="color:#00e676;">.NET 8 Desktop Runtime</a> installed</li>
+        <li>A webcam (built-in or USB)</li>
+        <li>(Optional) Bluetooth adapter for phone proximity</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🔧 Tech Stack</h2>
+      <p style="color:#bbb;">
+        C# · .NET 8 · WPF · OpenCvSharp4 · YuNet ONNX · SFace ONNX · 
+        32feet.NET Bluetooth · Hardcodet.NotifyIcon
+      </p>
+    </div>
+
+    <div class="footer">
+      <p>AppLocker — Open Source on <a href="https://github.com/sadilmamkalo-sudo/AppLocker" style="color:#00e676;">GitHub</a></p>
+      <p style="margin-top:8px;">Built with ❤️ by Sadil Mamkalo</p>
+    </div>
+  </div>
+</body>
+</html>
